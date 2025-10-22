@@ -1,0 +1,19 @@
+{
+  "name": "3176",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/auto-instrumentations-node": "^0.66.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "start:jaeger": "docker compose up",
+    "build": "tsc",
+    "start": "npm run build && OTEL_SERVICE_NAME=otel-node-test OTEL_NODE_RESOURCE_DETECTORS=\"env,host,os,process\" OTEL_TRACES_EXPORTER=otlp OTEL_EXPORTER_OTLP_TRACES_ENDPOINT=http://localhost:4318/v1/traces OTEL_LOG_LEVEL=debug node --require @opentelemetry/auto-instrumentations-node/register ./build/index.js"
+  },
+  "private": true
+}
